@@ -1,0 +1,28 @@
+base_model: "Qwen/Qwen2.5-Coder-7B-Instruct"
+output_dir: "./lumen-checkpoints"
+hub_model_id: "alxstuff/Lumen-7b-v2"
+dataset_path: "./data/lumen_dataset.jsonl"
+max_seq_length: 2048
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+num_epochs: 3
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 0.0002
+warmup_ratio: 0.05
+lr_scheduler_type: "cosine"
+save_steps: 500
+logging_steps: 10
+use_4bit: true
+bnb_4bit_compute_dtype: "bfloat16"
+push_to_hub: true
+hf_token: null

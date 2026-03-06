@@ -1,0 +1,11 @@
+*.gguf
+*.bin
+*.safetensors
+data/
+lumen-checkpoints/
+lumen-merged/
+__pycache__/
+*.pyc
+.env
+node_modules/
+dist/
